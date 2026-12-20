@@ -96,6 +96,8 @@ impl<CRE: Send + 'static> StartWaitingFor<CRE> {
 }
 
 impl<CRE: Send + 'static> Command for StartWaitingFor<CRE> {
+	type Out = ();
+
 	fn apply(self, world: &mut World) {
 		let system_id = world.resource_scope(|world, mut cache| self.ensure(&mut cache, world));
 		world.resource_mut::<ActiveWaiters>().0.insert(system_id);
@@ -113,6 +115,8 @@ impl<CRE> Default for StopWaitingFor<CRE> {
 }
 
 impl<CRE: Send + 'static> Command for StopWaitingFor<CRE> {
+	type Out = ();
+
 	fn apply(self, world: &mut World) {
 		let type_id = TypeId::of::<CRE>();
 		let system_id = world.resource::<WaiterCache>().0.get(&type_id).copied();

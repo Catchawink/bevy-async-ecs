@@ -211,6 +211,8 @@ impl<R: Resource> AsyncResource<R> {
 struct WriteMessage<M: Message>(M);
 
 impl<M: Message> Command for WriteMessage<M> {
+	type Out = ();
+
 	fn apply(self, world: &mut World) {
 		world
 			.write_message(self.0)

@@ -127,6 +127,8 @@ impl<B: Bundle> SpawnAndSendId<B> {
 }
 
 impl<B: Bundle> Command for SpawnAndSendId<B> {
+	type Out = ();
+
 	fn apply(self, world: &mut World) {
 		let id = world.spawn(self.bundle).id();
 		if let Err(e @ TrySendError::Full(_)) = self.sender.try_send(id) {
